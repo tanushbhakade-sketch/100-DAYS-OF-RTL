@@ -16,8 +16,8 @@ gates DUT(
 
 initial 
 begin
-    $dumpfile("gates.vcd");
-    $dumpvars(0, testbench);
+   // $dumpfile("gates.vcd"); Uncomment if you are using Icarus Verilog
+   // $dumpvars(0, testbench);
     a = 0 ; b = 0;
     #10 a = 0 ; b = 1;
     #10 a = 1 ; b = 0;

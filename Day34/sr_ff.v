@@ -1,7 +1,11 @@
-module sr_ff(input s, r, clk, output reg q, output qbar);
+module sr_ff(input s, r, clk,rst, output reg q, output qbar);
 
   always @(posedge clk)
     begin
+      if(rst)
+        q <= 1'b0;
+      else
+      begin
     case({s,r})
       2'b00: q <= q;
       2'b01: q <= 1'b0;
@@ -10,5 +14,6 @@ module sr_ff(input s, r, clk, output reg q, output qbar);
       default: q <= q;
     endcase
   end
+ end
   assign qbar = ~q;
 endmodule

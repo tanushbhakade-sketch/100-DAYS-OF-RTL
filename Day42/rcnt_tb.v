@@ -1,0 +1,25 @@
+`timescale 100ns/1ps
+
+module tb();
+
+reg clk,rst;
+wire q;
+
+ ring_cnt DUT(clk,rst,q);
+
+initial
+begin
+clk = o;
+forever #5 clk = ~clk;
+end
+
+initial
+  begin
+    rst=0;#5
+    rst=1;#10
+    rst=0; #50
+    $finish;
+  end
+
+
+

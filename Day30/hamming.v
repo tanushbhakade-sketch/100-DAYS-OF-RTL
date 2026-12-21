@@ -1,4 +1,4 @@
-module hamming encoder(input [3:0] d_in, output [6:0] d_out);
+module hamming_encoder(input [3:0] d_in, output [6:0] d_out);
 
   wire p1,p2,p4;
   wire d3,d5,d6,d7;

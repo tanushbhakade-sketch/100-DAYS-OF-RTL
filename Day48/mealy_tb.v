@@ -1,32 +1,29 @@
 `timescale 1ns/1ps
 
 module tb();
-
-reg clk,rst,in;
+  reg clk, rst, in;
   wire out;
 
-  seq_det_mealy DUT (clk,rst,in,out);
+  seq_det_mealy DUT(clk, rst, in, out);
 
-  initial
-    begin
-      clk = 0;
-      forever #5 clk = ~clk;
-    end
+  initial begin
+    clk = 0;
+    forever #5 clk = ~clk;
+  end
 
-  initial
-    begin
-in=1; rst=1; #5;
-in=0;rst=0;#5;
-in=1; rst=1; #5;
-in=0; #10;
-in=1; #10;
-in=0; #10;
-in=1; #10;
-in=1; #10;
-in=0; #10;
-in=1; #10;
-in=1; #10;
-in=0; #10;
-      $finish;
-    end
+  initial begin
+    rst = 0; in = 0;
+    @(negedge clk); rst = 1; in = 1;
+    @(negedge clk); in = 0;
+    @(negedge clk); in = 1;
+    @(negedge clk); in = 0;
+    @(negedge clk); in = 1;
+    @(negedge clk); in = 1; // detects 1st "1011" -> out = 1
+    @(negedge clk); in = 0;
+    @(negedge clk); in = 1;
+    @(negedge clk); in = 1; // detects overlapping 2nd "1011" -> out = 1
+    @(negedge clk); in = 0;
+    @(negedge clk);
+    $finish;
+  end
 endmodule

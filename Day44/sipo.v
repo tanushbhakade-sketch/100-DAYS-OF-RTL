@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module sipo(clk,rst,sin,q);
   input clk,rst,sin;
   output reg [3:0] q;

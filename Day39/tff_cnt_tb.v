@@ -1,21 +1,26 @@
 `timescale 1ns/1ps
 
 module tb();
-  reg t,clk,rst;
-  wire q;
-  t_cnt DUT (t,clk,rst,q);
+  reg clk, rst;
+  wire [3:0] q, qbar;
 
-  initial
-    begin
-      clk = 0;
-      forever #5 clk = ~clk;
-    end
+  t_cnt DUT (
+    .clk(clk),
+    .rst(rst),
+    .q(q),
+    .qbar(qbar)
+  );
 
-  initial
+  initial 
     begin
-      rst=0; #5;
-      rst=1;#10;
-      rst=0;#120;
-      $finish;
-    end
+    clk = 0;
+    forever #5 clk = ~clk;
+  end
+
+  initial 
+    begin
+    rst = 0; #10; 
+    rst = 1; #170; // Let it run through a full 4-bit cycle (16 * 10ns = 160ns)
+    $finish;
+  end
 endmodule

@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module ring_cnt(clk,rst,q);
   input clk,rst;
   output reg [3:0]q;

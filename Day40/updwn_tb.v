@@ -1,8 +1,8 @@
 `timescale 1ns/1ps
 
 module tb();
-reg clk,rst,en;
-wire q;
+reg clk, rst, en;
+wire [3:0] q; 
   updown_cnt DUT(clk,rst,en,q);
 
   initial

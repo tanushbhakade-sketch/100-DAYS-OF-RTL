@@ -6,12 +6,14 @@ module tb();
 
   seq_det_mealy DUT(clk, rst, in, out);
 
-  initial begin
+  initial
+    begin
     clk = 0;
     forever #5 clk = ~clk;
   end
 
-  initial begin
+  initial 
+    begin
     rst = 0; in = 0;
     @(negedge clk); rst = 1; in = 1;
     @(negedge clk); in = 0;

@@ -19,3 +19,4 @@ wire [3:0] q;
      en=0;rst=0; #90
       $finish
     end
+endmodule

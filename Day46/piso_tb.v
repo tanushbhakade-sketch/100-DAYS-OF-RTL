@@ -1,27 +1,29 @@
-`timescale 100ns/1ps
+`timescale 1ns/1ps
 
 module tb;
-  reg clk,rst,ld;
+  reg clk, rst, ld;
   reg [3:0] pin;
-  wire [3:0] pout;
+  wire sout;
 
-  pipo DUT (clk,rst,ld,pin,pout);
+  piso DUT(clk, rst, ld, pin, sout);
 
-  initial
+  initial 
     begin
-      clk = 0;
-      forever #5 clk = ~clk;
-    end
+    clk = 0;
+    forever #5 clk = ~clk;
+  end
 
-  initial
+  initial 
     begin
-      rst = 0; ld = 1; pin = 4'b1011; #5;
-      rst = 1; ld = 0; pin = 4'b1011; #10;
-      rst = 0; pin = 4'b1100; #10;
-      pin = 4'b1110; #10;
-      ld = 1 ; pin = 4'b1101; #10;
-      pin = 4'b0111; #10;
-      $finish;
-    end
+    rst = 0; ld = 0; pin = 4'b1011;
+    @(negedge clk); rst = 1; ld = 1; pin = 4'b1011;
+    @(negedge clk); ld = 0;
+    @(negedge clk);
+    @(negedge clk);
+    @(negedge clk);
+    @(negedge clk); ld = 1; pin = 4'b1101;
+    @(negedge clk); ld = 0;
+    @(negedge clk);
+    $finish;
+  end
 endmodule
-  

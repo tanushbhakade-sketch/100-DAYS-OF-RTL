@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module sr_ff(input s, r, clk,rst, output reg q, output qbar);
 
   always @(posedge clk)

@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module t_ff(input t,clk,rst, output reg q, output qbar);
 
   always@(posedge clk)

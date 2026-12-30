@@ -18,3 +18,4 @@ initial
        s = 1'b1; r = 1'b1; #10;
       $finish; 
     end
+endmodule

@@ -2,7 +2,7 @@
 
 module tb();
   reg clk,rst;
-  wire q;
+  wire [3:0] q;
 
   johnson_counter DUT(clk,rst,q);
 
@@ -14,9 +14,8 @@ module tb();
   
   initial
     begin
-      rst=1; #5
-      rst=0;#5
-      rst=1; #90
+      rst=0;#10;
+      rst=1; #90;
       $finish;
     end
 endmodule

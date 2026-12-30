@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module updown_cnt(input clk,rst,en, output reg [3:0] q);
 
   always @(posedge clk or negedge rst)

@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module master_slave_dff(clk,rst,d,master,q);
 input clk,d,rst;
 output reg q;

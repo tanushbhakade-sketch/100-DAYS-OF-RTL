@@ -13,10 +13,10 @@ wire [3:0] q;
 
   initial
     begin
-     en=0;rst=0; #5
-     en=1;rst=1; #5
-     en=1;rst=0;#85
-     en=0;rst=0; #90
-      $finish
+     en=0;rst=0; #5;
+     en=1;rst=1; #5;
+     en=1;rst=0;#85;
+     en=0;rst=0; #90;
+      $finish;
     end
 endmodule

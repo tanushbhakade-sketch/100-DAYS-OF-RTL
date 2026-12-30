@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module jk_ff(input j, k, clk, rst, output reg q, output qbar);
 
   always @(posedge clk) begin

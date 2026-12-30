@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module t_ff(input clk,rst,t output reg q);
 
   always @(posedge clk or negedge rst)

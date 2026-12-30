@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module siso(clk,rst,sin,sout);
 
   input clk,rst,sin;

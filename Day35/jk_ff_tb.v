@@ -1,4 +1,4 @@
-`timescale 100ns/1ps
+`timescale 1ns/1ps
 
 module tb();
   reg j,k,rst,clk;
@@ -10,6 +10,7 @@ module tb();
       clk = 0;
       forever #5 clk = ~clk;
     end
+  
   initial
     begin
     rst = 1'b1; j = 1'b0; k = 1'b0; #10;

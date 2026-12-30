@@ -1,9 +1,9 @@
-`timescale 100ns/1ps
+`timescale 1ns/1ps
 
 module tb();
 
 reg clk,rst;
-wire q;
+ wire [3:0] q;
 
  ring_cnt DUT(clk,rst,q);
 

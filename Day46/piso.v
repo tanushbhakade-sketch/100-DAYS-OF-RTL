@@ -1,3 +1,5 @@
+`timescale 1ns/1ps
+
 module piso(clk,rst,ld,pin,sout);
 input clk,rst,ld;
 input[3:0] pin;
